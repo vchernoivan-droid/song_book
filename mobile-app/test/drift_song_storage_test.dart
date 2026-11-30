@@ -10,6 +10,8 @@ import 'package:song_book/db/database.dart';
 import 'package:song_book/db/tables.dart';
 import 'package:song_book/services/drift_song_storage.dart';
 
+import 'song_environment.dart';
+
 Future<void> seedSong(
   AppDatabase db, {
   required String id,
@@ -43,6 +45,18 @@ void main() {
     await storage.deleteSong('guid-1');
 
     expect(await db.select(db.songRows).get(), isEmpty);
+  });
+
+  test('deleteSong удаляет песню вместе со связками тэгов', () async {
+    final env = SongEnvironment(db);
+    await env.seedSong('guid-1');
+    await env.addTagToSong('guid-1', 'Дом');
+
+    await storage.deleteSong('guid-1');
+
+    expect(await db.select(db.songRows).get(), isEmpty);
+    expect(await db.select(db.playlistSongRows).get(), isEmpty);
+    expect(await db.select(db.playlistRows).get(), isEmpty);
   });
 
   test('writeSong с oldFileName обновляет песню, гуид прежний', () async {

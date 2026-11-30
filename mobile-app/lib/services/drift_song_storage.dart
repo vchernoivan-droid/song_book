@@ -68,6 +68,7 @@ class DriftSongStorage implements SongStorage {
   @override
   Future<void> deleteSong(String fileName) async {
     await (db.delete(db.songRows)..where((r) => r.id.equals(fileName))).go();
+    await DriftTagStore(db).deleteSong(fileName);
   }
 
   @override
