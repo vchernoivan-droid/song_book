@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
 
-class TagStore {
+import 'base_tag_store.dart';
+
+class TagStore implements BaseTagStore {
   static const _dataKey = 'tags_data';
 
   static int _byTagLower(String a, String b) {
@@ -19,6 +21,7 @@ class TagStore {
     return TagStore();
   }
 
+  @override
   Future<Map<String, List<String>>> all() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_dataKey);
@@ -33,16 +36,19 @@ class TagStore {
     return {};
   }
 
+  @override
   Future<List<String>> allTags() async {
     final data = await all();
     return data.values.expand((tags) => tags).toSet().toList()..sort(_byTagLower);
   }
 
+  @override
   Future<List<String>> tagsOf(String fileName) async {
     final data = await all();
     return [...?data[fileName]];
   }
 
+  @override
   Future<void> renameTag(String oldName, String newName) async {
     final prefs = await SharedPreferences.getInstance();
     final data = await all();
@@ -55,6 +61,7 @@ class TagStore {
     await prefs.setString(_dataKey, jsonEncode(data));
   }
 
+  @override
   Future<void> deleteTag(String name) async {
     final prefs = await SharedPreferences.getInstance();
     final data = await all();
@@ -65,6 +72,7 @@ class TagStore {
     await prefs.setString(_dataKey, jsonEncode(data));
   }
 
+  @override
   Future<void> deleteSong(String fileName) async {
     final prefs = await SharedPreferences.getInstance();
     final data = await all();
@@ -72,6 +80,7 @@ class TagStore {
     await prefs.setString(_dataKey, jsonEncode(data));
   }
 
+  @override
   Future<void> setTags(String fileName, List<String> tags) async {
     final prefs = await SharedPreferences.getInstance();
     final data = await all();

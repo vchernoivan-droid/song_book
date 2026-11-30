@@ -1,19 +1,9 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-
+import '../db/database.dart';
 import '../models/song.dart';
-import 'file_song_store.dart';
-import 'prefs_song_store.dart';
+import 'drift_song_storage.dart';
 
-/// Точка доступа к хранилищу песен.
-///
-/// Реализация выбирается автоматически:
-/// - веб → [PrefsSongStorage] (через `shared_preferences`),
-/// - мобайл/десктоп → [FileSongStorage] (реальные `.txt`-файлы).
 abstract class SongStorage {
-  factory SongStorage() {
-    if (kIsWeb) return PrefsSongStorage();
-    return FileSongStorage();
-  }
+  factory SongStorage() => DriftSongStorage(appDatabase());
 
   Future<List<Song>> listSongs();
 

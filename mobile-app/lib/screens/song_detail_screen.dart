@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart';
 import '../models/song.dart';
 import '../models/song_defaults.dart';
 import '../services/auto_scroll.dart';
+import '../services/base_tag_store.dart';
 import '../services/lyric_locator.dart';
 import '../services/remote_mic_session.dart';
 import '../services/song_highlight.dart';
@@ -15,7 +16,6 @@ import '../services/song_listen_logger.dart';
 import '../services/song_listen_session.dart';
 import '../services/song_parser.dart';
 import '../services/song_storage.dart';
-import '../services/tag_store.dart';
 import '../widgets/manage_tags_dialog.dart';
 import '../widgets/remote_mic_dialog.dart';
 import 'song_editor_screen.dart';
@@ -28,7 +28,7 @@ class SongDetailScreen extends StatefulWidget {
   final Song song;
   final SongListenLoggerFactory? listenLoggerFactory;
   final RemoteMicSession? remoteSession;
-  final TagStore? tagStore;
+  final BaseTagStore? tagStore;
   const SongDetailScreen({
     super.key,
     required this.song,
@@ -44,7 +44,7 @@ class SongDetailScreen extends StatefulWidget {
 class _SongDetailScreenState extends State<SongDetailScreen>
     with SingleTickerProviderStateMixin {
   final _storage = SongStorage();
-  late final TagStore _tags = widget.tagStore ?? TagStore();
+  late final BaseTagStore _tags = widget.tagStore ?? BaseTagStore();
   late Song _song = widget.song;
   late int _semitones = ((_song.transpose % 12) + 12) % 12;
   late int _fontSize = _song.fontSize;

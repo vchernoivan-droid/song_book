@@ -5,7 +5,6 @@ import '../models/song_defaults.dart';
 import '../services/song_highlight.dart';
 import '../services/song_parser.dart';
 import '../services/song_storage.dart';
-import '../services/tag_store.dart';
 
 /// Если [song] == null — создаём новую, иначе редактируем существующую.
 class SongEditorScreen extends StatefulWidget {
@@ -16,7 +15,6 @@ class SongEditorScreen extends StatefulWidget {
   final String? prefillTitle;
   final String? prefillContent;
   final SongStorage? storage;
-  final TagStore? tagStore;
 
   const SongEditorScreen({
     super.key,
@@ -24,7 +22,6 @@ class SongEditorScreen extends StatefulWidget {
     this.prefillTitle,
     this.prefillContent,
     this.storage,
-    this.tagStore,
   });
 
   @override
@@ -51,7 +48,6 @@ class _SongContentController extends TextEditingController {
 
 class _SongEditorScreenState extends State<SongEditorScreen> {
   late final SongStorage _storage = widget.storage ?? SongStorage();
-  late final TagStore _tags = widget.tagStore ?? TagStore();
   late final TextEditingController _titleCtrl;
   late final TextEditingController _contentCtrl = _SongContentController();
   late final String _origTitle;

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import '../models/song.dart';
 import '../services/browser_launcher.dart';
 import '../services/deepseek_credentials.dart';
+import '../services/base_tag_store.dart';
 import '../services/song_storage.dart';
-import '../services/tag_store.dart';
 import 'deepseek_settings_screen.dart';
 import 'deepseek_song_screen.dart';
 import '../widgets/remote_mic_dialog.dart';
@@ -19,7 +19,7 @@ import 'song_editor_screen.dart';
 /// иконками строк песен автоматически.
 class HomeScreen extends StatefulWidget {
   final SongStorage? storage;
-  final TagStore? tagStore;
+  final BaseTagStore? tagStore;
 
   const HomeScreen({super.key, this.storage, this.tagStore});
 
@@ -29,7 +29,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final SongStorage _storage = widget.storage ?? SongStorage();
-  late final TagStore _tags = widget.tagStore ?? TagStore();
+  late final BaseTagStore _tags = widget.tagStore ?? BaseTagStore();
   final _searchCtrl = TextEditingController();
 
   List<SongWithPreview> _songs = [];

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../services/tag_store.dart';
+import '../services/base_tag_store.dart';
 
 class ManageTagsDialog extends StatefulWidget {
-  final TagStore tagStore;
+  final BaseTagStore tagStore;
   final String songFileName;
 
   const ManageTagsDialog({

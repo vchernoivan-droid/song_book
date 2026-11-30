@@ -3,14 +3,16 @@ import 'package:uuid/uuid.dart';
 
 import '../db/database.dart';
 import '../db/tables.dart';
+import 'base_tag_store.dart';
 
-class DriftTagStore {
+class DriftTagStore implements BaseTagStore {
   final AppDatabase db;
 
   DriftTagStore(this.db);
 
   static const _uuid = Uuid();
 
+  @override
   Future<Map<String, List<String>>> all() async {
     final rows = await (db.select(db.playlistSongRows).join([
       innerJoin(db.playlistRows, db.playlistRows.id
@@ -32,11 +34,13 @@ class DriftTagStore {
     return la == lb ? a.compareTo(b) : la.compareTo(lb);
   }
 
+  @override
   Future<List<String>> allTags() async {
     final names = await db.select(db.playlistRows).get();
     return [for (final p in names) p.name]..sort(_byTagLower);
   }
 
+  @override
   Future<List<String>> tagsOf(String fileName) async {
     final query = db.select(db.playlistSongRows).join([
       innerJoin(db.playlistRows,
@@ -48,6 +52,7 @@ class DriftTagStore {
       ..sort(_byTagLower);
   }
 
+  @override
   Future<void> deleteSong(String fileName) async {
     await (db.delete(db.playlistSongRows)
           ..where((l) => l.songId.equals(fileName)))
@@ -61,6 +66,7 @@ class DriftTagStore {
     }
   }
 
+  @override
   Future<void> deleteTag(String name) async {
     final playlist = await (db.select(db.playlistRows)
           ..where((p) => p.name.equals(name)))
@@ -73,6 +79,7 @@ class DriftTagStore {
         .go();
   }
 
+  @override
   Future<void> renameTag(String oldName, String newName) async {
     final existing = await (db.select(db.playlistRows)
           ..where((p) => p.name.equals(newName)))
@@ -109,6 +116,7 @@ class DriftTagStore {
     }
   }
 
+  @override
   Future<void> setTags(String fileName, List<String> tags) async {
     final ids = <String>[];
     for (final tag in tags
